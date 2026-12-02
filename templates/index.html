@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Translate signed ASL phrases or fingerspell with your webcam.">
+  <title>Signlight — ASL translation studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="Signlight home"><span class="mark" aria-hidden="true">✳</span>Signlight</a>
+      <button class="help-link" id="open-guide" type="button"><span class="question" aria-hidden="true">?</span> Quick guide</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="hero-title">
+      <p class="eyebrow"><span></span> ASL TRANSLATION STUDIO</p>
+      <h1 id="hero-title">Sign it. <em>See it.</em></h1>
+      <p class="intro-copy">Sign naturally on camera and read the English transcript as you go.</p>
+    </section>
+
+    <div class="studio">
+      <section class="panel camera-panel" aria-labelledby="camera-title">
+        <div class="panel-head">
+          <div class="panel-name"><span class="icon-box" aria-hidden="true"><i class="camera-icon"></i></span><h2 id="camera-title">Camera</h2></div>
+          <span class="pill" id="camera-status"><span></span> Camera off</span>
+        </div>
+        <div class="viewfinder" id="viewfinder">
+          <video id="camera" autoplay muted playsinline hidden aria-label="Mirrored webcam preview"></video>
+          <canvas id="overlay" hidden aria-hidden="true"></canvas>
+          <div class="camera-reticle" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="camera-idle" id="camera-idle">
+            <div class="camera-emblem" aria-hidden="true"><i class="camera-icon"></i></div>
+            <strong id="finder-heading">Your camera is off</strong>
+            <p id="finder-copy">Start your camera to see your hand here.</p>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button class="primary" id="camera-button" type="button"><i class="camera-icon" aria-hidden="true"></i><span>Start camera</span></button>
+          <button class="secondary" id="demo-button" type="button"><span aria-hidden="true">▷</span> Try a demo</button>
+          <button class="secondary" id="translate-now" type="button" hidden disabled>Translate now</button>
+          <label class="mode-control"><span class="visually-hidden">Recognition mode</span><select id="recognition-mode"><option value="sentence">Sentences</option><option value="letter">Fingerspelling</option></select></label>
+        </div>
+        <p class="feedback" id="camera-message" role="status"></p>
+      </section>
+
+      <section class="panel transcript-panel" aria-labelledby="transcript-title">
+        <div class="panel-head">
+          <div class="panel-name"><span class="icon-box" aria-hidden="true"><i class="text-icon"></i></span><h2 id="transcript-title">Transcript</h2></div>
+          <span class="language">ASL <span aria-hidden="true">→</span> Text</span>
+        </div>
+        <div class="prediction">
+          <div class="prediction-letter" id="letter" aria-hidden="true">–</div>
+          <div class="prediction-info">
+            <div class="prediction-label" id="prediction-label">Sentence capture</div>
+            <div id="prediction-state">Waiting for input</div>
+          </div>
+          <div class="confidence" id="confidence" hidden>
+            <div><span>Match</span><strong id="score">–</strong></div>
+            <progress id="confidence-bar" value="0" max="100" aria-label="Model confidence"></progress>
+          </div>
+        </div>
+        <label class="transcript-label" for="transcript">OUTPUT</label>
+        <textarea id="transcript" placeholder="Translations will appear here…" spellcheck="false" maxlength="10000"></textarea>
+        <div class="edit-actions">
+          <button id="space" type="button">␣ <span>Space</span></button>
+          <button id="backspace" type="button">⌫ <span>Backspace</span></button>
+          <button id="copy" type="button" disabled><i class="copy-icon" aria-hidden="true"></i><span>Copy</span></button>
+          <button id="clear" type="button" disabled>Clear</button>
+        </div>
+        <p class="feedback" id="transcript-message" role="status"></p>
+        <p class="visually-hidden" id="letter-announcement" role="status"></p>
+      </section>
+    </div>
+
+    <aside class="tip">
+      <div class="tip-icon" aria-hidden="true">✦</div>
+      <p id="mode-tip"><strong>Keep your upper body in frame.</strong> Sign a phrase, then lower your hands or choose Translate now.</p>
+      <button class="help-link" id="open-letters" type="button">Supported letters</button>
+    </aside>
+    <footer><span><span class="privacy-dot"></span> Camera frames stay on this device</span><span>American Sign Language</span></footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head"><h2 id="guide-title">Quick guide</h2><button id="close-guide" type="button" aria-label="Close guide">×</button></div>
+    <ol>
+      <li>Start the camera and allow access when prompted.</li>
+      <li>In Sentences mode, keep your face, shoulders, and hands visible. Sign a phrase, then lower your hands or choose Translate now.</li>
+      <li>In Fingerspelling mode, hold each letter steady and lower your hand briefly before repeating a letter.</li>
+    </ol>
+    <h3>Supported letters</h3>
+    <p id="supported" class="alphabet">{{ labels | join(' ') }}</p>
+    <p>The Fingerspelling mode covers static letters. J and Z require motion.</p>
+  </dialog>
+</body>
+</html>
